@@ -41,7 +41,8 @@ jobs:
       max-parallel: 1
       matrix:
         os: [windows-2022, macos-13, ubuntu-22.04]
-    runs-on: ${{ matrix.os }}
+    # GitHub retired macos-13; keep the matrix job name.
+    runs-on: ${{ matrix.os == 'macos-13' && 'macos-15' || matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
