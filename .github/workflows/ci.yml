@@ -12,9 +12,9 @@ jobs:
   ci:
     strategy:
       matrix:
-        os: [ubuntu-22.04, macos-13, windows-2022]
-    # GitHub retired macos-13; keep the matrix job name.
-    runs-on: ${{ matrix.os == 'macos-13' && 'macos-15' || matrix.os }}
+        os: [ubuntu-22.04, macos-26, windows-2022]
+    # GitHub retired macos-26; keep the matrix job name.
+    runs-on: ${{ matrix.os == 'macos-26' && 'macos-26' || matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
